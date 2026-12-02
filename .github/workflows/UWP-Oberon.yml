@@ -39,8 +39,9 @@ jobs:
           # each build installs over the previous one as an update
           $xml  = $xml -replace '(<Identity [^>]*Version=")(\d+\.\d+\.\d+)\.\d+', ('${1}${2}.' + $env:GITHUB_RUN_NUMBER)
           if ($env:IDENTITY -eq 'gamevault') {
-            # Game Vault checks for this package family; above the 1.22.2.95 it last saw
-            $xml  = $xml -replace '(<Identity [^>]*Version=")(\d+\.\d+\.\d+)\.\d+', ('${1}${2}.' + (100 + [int]$env:GITHUB_RUN_NUMBER))
+            # Game Vault checks for this package family, and offers its own
+            # RetroArch whenever that one's revision is higher: stay well above it
+            $xml  = $xml -replace '(<Identity [^>]*Version=")(\d+\.\d+\.\d+)\.\d+', ('${1}${2}.' + (1000 + [int]$env:GITHUB_RUN_NUMBER))
             $xml  = $xml -replace '(<Identity Name=")[^"]+', '${1}GamerDad.RetroArchForGameVault'
             $xml  = $xml -replace '(<Identity [^>]*Publisher=")[^"]+', '${1}CN=GamerDad'
             $xml  = $xml -replace '(PhoneProductId=")[^"]+', '${1}3f6b2c9e-1d4a-4e7b-8a5c-6d2e9f1b4c70'
